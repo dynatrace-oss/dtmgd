@@ -17,7 +17,7 @@ public issue.
 
 You need:
 
-- Go 1.26.10 or later (the version in `go.mod`)
+- Go 1.26.11 or later (the version in `go.mod`)
 - `make`
 - [golangci-lint](https://golangci-lint.run/docs/welcome/install/) v2.15.0, for `make lint`
 - optionally `shellcheck`, which `make lint` uses for `install.sh` when it is installed

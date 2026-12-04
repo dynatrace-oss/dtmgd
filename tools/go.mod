@@ -1,6 +1,6 @@
 module github.com/dynatrace-oss/dtmgd/tools
 
-go 1.26.10
+go 1.26.11
 
 tool (
 	github.com/rhysd/actionlint/cmd/actionlint

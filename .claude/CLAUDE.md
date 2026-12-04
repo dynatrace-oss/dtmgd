@@ -129,7 +129,7 @@ your task.
 
 ### setup-go ignores go.mod's `toolchain` line when GOTOOLCHAIN=local is preset
 - **Context**: With `GOTOOLCHAIN: local` set in a CI job's `env`, `actions/setup-go` v7 with `go-version-file: go.mod` installed the `go` directive's version instead of the one on the `toolchain` line, and nothing in the log said so — CI silently built and tested with an older Go than go.mod asked for.
-- **Insight**: `parseGoVersionFile` (`src/installer.ts:652-662`) reads the `toolchain` line only when `GOTOOLCHAIN` is not `local`; otherwise it falls back to the `go` directive. Never preset `GOTOOLCHAIN` in a job: setup-go exports `GOTOOLCHAIN=local` itself once it has resolved the version, so later `go` commands cannot switch toolchains anyway. go.mod currently has no `toolchain` line (`go 1.26.10`), but the trap returns the moment one is added.
+- **Insight**: `parseGoVersionFile` (`src/installer.ts:652-662`) reads the `toolchain` line only when `GOTOOLCHAIN` is not `local`; otherwise it falls back to the `go` directive. Never preset `GOTOOLCHAIN` in a job: setup-go exports `GOTOOLCHAIN=local` itself once it has resolved the version, so later `go` commands cannot switch toolchains anyway. go.mod currently has no `toolchain` line (`go 1.26.11`), but the trap returns the moment one is added.
 - **When it applies**: Any workflow using `actions/setup-go` with `go-version-file`, and any go.mod that has (or gains) a `toolchain` line
 - **Date**: 2026-10-29
 - **Ref**: Phase 1/Phase 2 catch-up (#49, #50)
