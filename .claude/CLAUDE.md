@@ -294,7 +294,7 @@ your task.
   - The fake API can key a route on the schema: `"GET /path schemaIds=<value>"`; `EscapedPaths(key)` shows a path as sent, since route keys hold the decoded path.
 - **When it applies**: Changing the settings commands, or adding Settings 2.0 writes (phase 2) or cluster settings (phase 3)
 - **Date**: 2026-11-01
-- **Ref**: Settings 2.0 phase 1 (docs/superpowers/plans/2026-10-31-settings-read-environments.md)
+- **Ref**: Settings 2.0 phase 1 (#72)
 
 ### Settings 2.0 writes: write levels, the runner, and what the server does to writes
 - **Context**: Phase 2 of Settings 2.0 added `apply`, `create settings`, `edit setting` and `delete settings`, gated by a per-context `safety-level` (dtctl's names; default `readonly`), from the cluster server source at 1.352.
@@ -310,7 +310,7 @@ your task.
   - The live write suite never touches the maintainer's config: it saves a temporary copy in which only the write context (`DTMGD_IT_WRITE_ENV`) is `readwrite-all` and every other context is `readonly`; `writeRun` refuses `--context`/`--env`/`--config` in its arguments.
 - **When it applies**: Adding or changing a write command, or reading why a write was refused
 - **Date**: 2026-11-01
-- **Ref**: Settings 2.0 phase 2 (docs/superpowers/plans/2026-11-01-settings-write-environments.md)
+- **Ref**: Settings 2.0 phase 2 (#73)
 
 ### Settings on cluster contexts and cluster ActiveGate auto-update
 - **Context**: Phase 3 of Settings 2.0 (2026-11-01) made the settings commands work on cluster contexts and added `get`/`describe`/`update`/`edit activegate-updates`.
@@ -322,7 +322,7 @@ your task.
   - Non-settings writes go through `runWrites` with `plannedWrite.Exec` (and `writeSpec.ClusterOnly`); the 1.288 version gate and the version read apply only to settings writes.
 - **When it applies**: Changing a settings command (keep both APIs working), touching cluster ActiveGate auto-update, or a 403 on a cluster context
 - **Date**: 2026-11-01
-- **Ref**: Settings 2.0 phase 3 (docs/superpowers/plans/2026-11-01-settings-cluster.md)
+- **Ref**: Settings 2.0 phase 3 (#74)
 
 ### Settings 2.0 for any schema: facts observed live
 - **Context**: On 2026-11-01 the general settings path was tested live on `stage` (Managed 1.352) and `stage-cluster` with schemas other than the update ones: alerting profiles, teams, a disabled webhook problem notification with a secret header, disabled process-availability rules, an unused network zone. It worked, and it found the gaps the any-schema plan closed: a create copied a masked secret, ordered lists had no positions, referenced objects could be deleted, the cluster could not list by scope alone, and three hints misled.
@@ -339,4 +339,4 @@ your task.
   - **Out of reach by rule.** `/settings/history` answers 200 on 1.352, but it is not in `env2temp.json`, and dtmgd uses public APIs only. The per-object permission endpoints (`/settings/objects/{id}/permissions`) reject the `Api-Token` scheme with 401: OAuth only.
 - **When it applies**: Changing secret handling, positions, the delete check or cluster settings listings; writing settings docs or examples; re-checking these facts after a cluster upgrade
 - **Date**: 2026-11-01
-- **Ref**: Settings 2.0 for any schema (docs/superpowers/plans/2026-11-01-settings-any-schema.md)
+- **Ref**: Settings 2.0 for any schema (#77)

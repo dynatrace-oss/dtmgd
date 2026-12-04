@@ -1,8 +1,10 @@
 # Contributing to dtmgd
 
-Thanks for helping. dtmgd is a small, read-only CLI for Dynatrace Managed;
-changes that keep it that way are the easiest to accept. Please follow the
-[code of conduct](CODE_OF_CONDUCT.md).
+Thanks for helping. dtmgd is a small CLI for Dynatrace Managed that reads by
+default. Its only writes are Settings 2.0 objects and the cluster
+ActiveGates' auto-update, and only through a context whose `safety-level`
+allows them. Changes that add no other kind of write are the easiest to
+accept. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting bugs and asking for features
 
@@ -26,7 +28,7 @@ cd dtmgd
 make build        # ./dtmgd
 make install      # go install into $GOPATH/bin (or $HOME/go/bin)
 make test         # go test -race ./...
-make integration  # live, read-only checks against your cluster (see below)
+make integration  # live checks against your cluster; writes only with a write context (see below)
 make lint         # go vet, gofmt check, golangci-lint, actionlint, shellcheck
 make fmt          # gofmt -w .
 make docs         # regenerate docs/reference from the commands
@@ -53,9 +55,15 @@ and, with a cluster context, the Cluster API commands and that
    filter checks that cannot tell a working filter from an ignored one: an
    empty unfiltered result, or a filter that keeps everything.
 
-The suite only runs `get`, `describe`, `query`, `doctor` and `commands`, and
-never changes the config. A failure shows the exit code and the first line of
-stderr with URLs, host names and IP addresses removed, never response data.
+The read checks run only `get`, `describe`, `query`, `doctor` and `commands`.
+The write checks run only when `.integrationtests.env` names a write context
+(`DTMGD_IT_WRITE_ENV`, `DTMGD_IT_WRITE_CLUSTER`). They create, change and
+delete only objects they created themselves (named `dtmgd-it-…`), touch
+existing settings only with `--validate-only` and `--dry-run`, and write
+through a temporary copy of the config in which only that context may write.
+The suite never changes your config. A failure shows the exit code and the
+first line of stderr with URLs, host names and IP addresses removed, never
+response data.
 It never runs in CI, which has no cluster; CI only checks that it compiles
 (`go vet -tags integration ./test/...`).
 

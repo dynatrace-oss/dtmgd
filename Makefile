@@ -18,9 +18,11 @@ install:
 test:
 	go test -race ./...
 
-# The live integration suite: read-only checks against a real cluster, never
-# run in CI. Settings come from the environment or .integrationtests.env (see
-# .integrationtests.env.example); without DTMGD_IT_CONFIG every test skips.
+# The live integration suite against a real cluster, never run in CI: read
+# checks, and write checks only when DTMGD_IT_WRITE_ENV or
+# DTMGD_IT_WRITE_CLUSTER names a write context. Settings come from the
+# environment or .integrationtests.env (see .integrationtests.env.example);
+# without DTMGD_IT_CONFIG every test skips.
 integration:
 	@set -a; [ ! -f .integrationtests.env ] || . ./.integrationtests.env; set +a; \
 	go test -tags integration -count=1 -v ./test/integration/...

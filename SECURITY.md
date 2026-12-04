@@ -71,9 +71,13 @@ the Dynatrace Open Source Community, except where needed to fix the issue.
    carry `(AI-Agent: <name>)` in their User-Agent, so cluster administrators
    can tell agent traffic apart in their access logs.
 7. **Least privilege.** Give environment tokens only the read scopes dtmgd
-   needs. A Cluster API token with the Service Provider API scope can also
-   change the cluster, so treat it as an admin credential even though dtmgd
-   only reads.
+   needs, and `settings.write` only for contexts meant to write. dtmgd reads
+   by default and writes Settings 2.0 objects and the cluster ActiveGates'
+   auto-update only through a context whose `safety-level` allows it, but
+   the level is a setting in your config, not a limit on the token: an agent
+   that can edit the config can raise it. A Cluster API token with the
+   Service Provider API scope can change much more of the cluster than dtmgd
+   ever does, so treat it as an admin credential.
 8. **Stay current.** Security fixes ship only in the latest release.
 9. **Verify what you download.** Release archives are listed in a
    `checksums.txt` that the release workflow signs with cosign. The install
