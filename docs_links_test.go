@@ -151,8 +151,7 @@ func TestHeadingSlugsFollowGitHub(t *testing.T) {
 
 // TestRepositoryMarkdownLinksResolve checks every relative link in the
 // repository's Markdown: README, docs/, AGENTS.md, the skill and its
-// references, the GitHub templates. Plans and specs under docs/superpowers
-// are records of their time and are left out.
+// references, the GitHub templates.
 func TestRepositoryMarkdownLinksResolve(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git not found")
@@ -163,7 +162,7 @@ func TestRepositoryMarkdownLinksResolve(t *testing.T) {
 	}
 	var files []string
 	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
-		if f != "" && !strings.HasPrefix(f, "docs/superpowers/") {
+		if f != "" {
 			files = append(files, f)
 		}
 	}

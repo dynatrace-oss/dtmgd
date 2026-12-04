@@ -5,7 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        dtmgd is read-only by design: it does not create, change or delete anything on a cluster.
+        dtmgd reads by default. Its only writes are Settings 2.0 objects and the cluster
+        ActiveGates' auto-update, and only through a context whose safety-level allows them;
+        every context starts readonly.
 
   - type: textarea
     id: problem
