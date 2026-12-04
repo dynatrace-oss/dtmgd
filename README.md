@@ -63,7 +63,7 @@ scripts read these environment variables:
 | `DTMGD_DOWNLOAD_BASE` | A mirror of the release downloads, laid out as `<base>/v<version>/<asset>`, for hosts that cannot reach GitHub |
 | `DTMGD_NO_MODIFY_PATH` | `1` keeps `install.ps1` from changing your user PATH |
 
-**Option 3 — go install (requires Go 1.26.10+)**
+**Option 3 — go install (requires Go 1.26.11+)**
 
 ```bash
 go install github.com/dynatrace-oss/dtmgd@latest
